@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Anwoy Barua — Photography</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Geist+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0a;
+      --surface: #111111;
+      --border: #1e1e1e;
+      --text: #e8e2d9;
+      --muted: #555;
+      --accent: #c8b89a;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --mono: 'Geist Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 300;
+      cursor: crosshair;
+      overflow-x: hidden;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 2px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--muted); }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 48px;
+      mix-blend-mode: normal;
+    }
+
+    nav::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 48px; right: 48px;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .nav-name {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 48px 72px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 70% 40%, rgba(200,184,154,0.06) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 20% 80%, rgba(100,90,80,0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-index {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.2s forwards;
+    }
+
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(64px, 10vw, 140px);
+      font-weight: 300;
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.4s forwards;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: 40px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.6s forwards;
+    }
+
+    .hero-desc {
+      color: var(--muted);
+      max-width: 280px;
+      line-height: 1.8;
+      font-size: 12px;
+    }
+
+    .hero-scroll {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .hero-scroll::before {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--muted);
+      animation: extendLine 1.5s ease 1.2s both;
+    }
+
+    @keyframes extendLine {
+      from { width: 0; opacity: 0; }
+      to { width: 40px; opacity: 1; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* SECTION LABEL */
+    .section-label {
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* GALLERY */
+    #work {
+      padding: 120px 48px;
+    }
+
+    .gallery-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 64px;
+    }
+
+    .gallery-count {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+    }
+
+    /* Filters */
+    .filters {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 18px;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: crosshair;
+      transition: all 0.25s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Masonry grid */
+    .grid {
+      columns: 3;
+      column-gap: 12px;
+    }
+
+    @media (max-width: 900px) { .grid { columns: 2; } }
+    @media (max-width: 560px) { .grid { columns: 1; } }
+
+    .grid-item {
+      break-inside: avoid;
+      margin-bottom: 12px;
+      position: relative;
+      overflow: hidden;
+      cursor: crosshair;
+    }
+
+    .grid-item img {
+      width: 100%;
+      display: block;
+      filter: brightness(0.85) contrast(1.05);
+      transition: filter 0.5s ease, transform 0.6s ease;
+    }
+
+    .grid-item:hover img {
+      filter: brightness(1) contrast(1.02);
+      transform: scale(1.02);
+    }
+
+    .grid-item-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      display: flex;
+      align-items: flex-end;
+      padding: 20px;
+    }
+
+    .grid-item:hover .grid-item-overlay { opacity: 1; }
+
+    .grid-item-label {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    /* Placeholder images using gradients */
+    .img-placeholder {
+      width: 100%;
+      display: block;
+      filter: brightness(0.85) contrast(1.05);
+      transition: filter 0.5s ease, transform 0.6s ease;
+    }
+
+    .grid-item:hover .img-placeholder {
+      filter: brightness(1) contrast(1.02);
+      transform: scale(1.02);
+    }
+
+    /* ABOUT */
+    #about {
+      padding: 120px 48px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    @media (max-width: 768px) {
+      #about { grid-template-columns: 1fr; gap: 48px; }
+      nav { padding: 20px 24px; }
+      nav::after { left: 24px; right: 24px; }
+      .hero { padding: 0 24px 56px; }
+      #work { padding: 80px 24px; }
+      #about { padding: 80px 24px; }
+      footer { padding: 40px 24px; }
+      .grid { columns: 1; }
+    }
+
+    .about-eyebrow {
+      margin-bottom: 32px;
+    }
+
+    .about-text {
+      font-family: var(--serif);
+      font-size: 26px;
+      font-weight: 300;
+      line-height: 1.5;
+      color: var(--text);
+      margin-bottom: 32px;
+    }
+
+    .about-text em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .about-body {
+      color: var(--muted);
+      line-height: 2;
+      margin-bottom: 40px;
+    }
+
+    .gear-list {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+    }
+
+    .gear-label {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .gear-items {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .gear-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .gear-item span:last-child { color: var(--accent); }
+
+    .about-portrait {
+      aspect-ratio: 3/4;
+      background: var(--surface);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-portrait-inner {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #1a1712 0%, #0f0e0c 40%, #1c1a17 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .portrait-text {
+      font-family: var(--serif);
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-align: center;
+      font-style: italic;
+    }
+
+    .about-portrait::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 1px solid var(--border);
+      pointer-events: none;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 48px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-name {
+      font-family: var(--serif);
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .footer-copy {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.95);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .lightbox.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .lightbox-inner {
+      max-width: 90vw;
+      max-height: 90vh;
+      position: relative;
+    }
+
+    .lightbox-inner canvas,
+    .lightbox-inner img {
+      max-width: 90vw;
+      max-height: 85vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .lightbox-label {
+      margin-top: 16px;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 32px;
+      right: 40px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      cursor: crosshair;
+      text-transform: uppercase;
+    }
+
+    .lightbox-close:hover { color: var(--text); }
+
+    /* Noise overlay */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 128px;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-name" href="#">Anwoy Barua</a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="mailto:anwoyb@gmail.com">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <p class="hero-index">Portfolio</p>
+  <h1 class="hero-title">shotby<br><em>blnkspce</em></h1>
+  <div class="hero-sub">
+    <p class="hero-desc">Documentary, automotive, lifestyle, and event photography shot across Ontario and beyond.</p>
+    <div class="hero-scroll">Scroll to explore</div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="gallery-header reveal">
+    <div class="section-label" style="flex:1;">Selected Work</div>
+    <span class="gallery-count" style="margin-left:24px;">12 images</span>
+  </div>
+
+  <div class="filters reveal">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="automotive">Automotive</button>
+    <button class="filter-btn" data-filter="lifestyle">Lifestyle</button>
+    <button class="filter-btn" data-filter="event">Event</button>
+    <button class="filter-btn" data-filter="street">Street</button>
+  </div>
+
+  <div class="grid" id="gallery"></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="reveal">
+    <div class="about-eyebrow">
+      <div class="section-label">About</div>
+    </div>
+    <p class="about-text">Chasing <em>moments</em> that exist for a fraction of a second.</p>
+    <p class="about-body">Based in Ontario, Canada. I shoot with a Sony A7IV — everything from quiet street scenes to fast-paced automotive and event coverage. Every frame is a chance to find something honest in the light.</p>
+    <div class="gear-list">
+      <p class="gear-label">Current Gear</p>
+      <div class="gear-items">
+        <div class="gear-item"><span>Body</span><span>Sony A7IV</span></div>
+        <div class="gear-item"><span>24–70mm f/2.8</span><span>Sigma</span></div>
+        <div class="gear-item"><span>50mm f/1.8</span><span>Sony</span></div>
+        <div class="gear-item"><span>16mm T1.2</span><span>Sirui</span></div>
+      </div>
+    </div>
+    <div class="contact-list" style="margin-top:32px; border-top:1px solid var(--border); padding-top:24px;">
+      <p class="gear-label">Contact</p>
+      <div class="gear-items">
+        <div class="gear-item">
+          <span>Instagram</span>
+          <span><a href="https://instagram.com/shotbyblnkspce" target="_blank" style="color:var(--accent);text-decoration:none;">@shotbyblnkspce</a></span>
+        </div>
+        <div class="gear-item">
+          <span>Email</span>
+          <span><a href="mailto:anwoyb@gmail.com" style="color:var(--accent);text-decoration:none;">anwoyb@gmail.com</a></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-portrait reveal">
+    <div class="about-portrait-inner">
+      <p class="portrait-text">Your photo<br>goes here</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-name">Anwoy Barua</span>
+  <span class="footer-copy">© 2025 — All rights reserved</span>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose">Close ✕</button>
+  <div class="lightbox-inner">
+    <canvas id="lightboxCanvas"></canvas>
+    <p class="lightbox-label" id="lightboxLabel"></p>
+  </div>
+</div>
+
+<script>
+  // Placeholder image generator using canvas
+  const photos = [
+    { category: 'automotive', label: 'Automotive', palette: ['#1a1410','#2d2318','#c8a96e','#8a6a3a'], h: 280 },
+    { category: 'lifestyle',  label: 'Lifestyle',  palette: ['#0e1218','#1c2430','#6b8fa8','#3a5f7a'], h: 360 },
+    { category: 'street',     label: 'Street',     palette: ['#111111','#1e1e1e','#888','#444'],       h: 320 },
+    { category: 'event',      label: 'Event',      palette: ['#150d0a','#2a1a14','#d4856a','#7a3a2a'], h: 400 },
+    { category: 'automotive', label: 'Automotive', palette: ['#0d1008','#1a2010','#7aaa5a','#3a6a2a'], h: 300 },
+    { category: 'lifestyle',  label: 'Lifestyle',  palette: ['#120e18','#1e1830','#9a7ac8','#5a3a8a'], h: 250 },
+    { category: 'street',     label: 'Street',     palette: ['#0a0a0a','#181818','#666','#333'],       h: 340 },
+    { category: 'event',      label: 'Event',      palette: ['#10080e','#20101c','#c87aaa','#7a3a6a'], h: 380 },
+    { category: 'automotive', label: 'Automotive', palette: ['#0a0e14','#14202a','#5a8ab0','#2a5a80'], h: 310 },
+    { category: 'lifestyle',  label: 'Lifestyle',  palette: ['#120a08','#241410','#c89a7a','#7a4a3a'], h: 290 },
+    { category: 'street',     label: 'Street',     palette: ['#080808','#141414','#555','#2a2a2a'],    h: 350 },
+    { category: 'event',      label: 'Event',      palette: ['#0e100a','#1c2014','#aac87a','#6a8a3a'], h: 420 },
+  ];
+
+  function drawPlaceholder(canvas, palette, label) {
+    const ctx = canvas.getContext('2d');
+    const w = canvas.width, h = canvas.height;
+    const grad = ctx.createLinearGradient(0, 0, w, h);
+    grad.addColorStop(0, palette[0]);
+    grad.addColorStop(0.5, palette[1]);
+    grad.addColorStop(1, palette[0]);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    // subtle grid lines
+    ctx.strokeStyle = palette[2] + '18';
+    ctx.lineWidth = 0.5;
+    for (let x = 0; x < w; x += 40) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,h); ctx.stroke(); }
+    for (let y = 0; y < h; y += 40) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke(); }
+
+    // center accent shape
+    ctx.save();
+    ctx.translate(w/2, h/2);
+    ctx.strokeStyle = palette[2] + '40';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(-30, -30, 60, 60);
+    ctx.strokeStyle = palette[3] + '60';
+    ctx.strokeRect(-15, -15, 30, 30);
+    ctx.restore();
+
+    // label
+    ctx.fillStyle = palette[2] + '55';
+    ctx.font = '300 9px "Geist Mono", monospace';
+    ctx.letterSpacing = '2px';
+    ctx.textAlign = 'center';
+    ctx.fillText(label.toUpperCase(), w/2, h - 14);
+  }
+
+  function buildGallery(filter = 'all') {
+    const gallery = document.getElementById('gallery');
+    gallery.innerHTML = '';
+    const filtered = filter === 'all' ? photos : photos.filter(p => p.category === filter);
+
+    document.querySelector('.gallery-count').textContent = `${filtered.length} images`;
+
+    filtered.forEach((photo, i) => {
+      const item = document.createElement('div');
+      item.className = 'grid-item';
+      item.dataset.category = photo.category;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = 400;
+      canvas.height = photo.h;
+      canvas.style.width = '100%';
+      canvas.style.display = 'block';
+      canvas.style.transition = 'filter 0.5s ease, transform 0.6s ease';
+      canvas.style.filter = 'brightness(0.85) contrast(1.05)';
+      drawPlaceholder(canvas, photo.palette, photo.label);
+
+      const overlay = document.createElement('div');
+      overlay.className = 'grid-item-overlay';
+      overlay.innerHTML = `<span class="grid-item-label">${photo.label}</span>`;
+
+      item.appendChild(canvas);
+      item.appendChild(overlay);
+      item.style.animationDelay = `${i * 0.05}s`;
+
+      item.addEventListener('mouseenter', () => { canvas.style.filter = 'brightness(1) contrast(1.02)'; canvas.style.transform = 'scale(1.02)'; });
+      item.addEventListener('mouseleave', () => { canvas.style.filter = 'brightness(0.85) contrast(1.05)'; canvas.style.transform = 'scale(1)'; });
+
+      item.addEventListener('click', () => openLightbox(photo, canvas));
+      gallery.appendChild(item);
+    });
+  }
+
+  function openLightbox(photo, srcCanvas) {
+    const lb = document.getElementById('lightbox');
+    const lbCanvas = document.getElementById('lightboxCanvas');
+    const scale = 2;
+    lbCanvas.width = srcCanvas.width * scale;
+    lbCanvas.height = srcCanvas.height * scale;
+    lbCanvas.style.maxWidth = '85vw';
+    lbCanvas.style.maxHeight = '80vh';
+    drawPlaceholder(lbCanvas, photo.palette, photo.label);
+    document.getElementById('lightboxLabel').textContent = photo.label + ' — Replace with your image';
+    lb.classList.add('open');
+  }
+
+  document.getElementById('lightboxClose').addEventListener('click', () => {
+    document.getElementById('lightbox').classList.remove('open');
+  });
+  document.getElementById('lightbox').addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) e.currentTarget.classList.remove('open');
+  });
+
+  // Filters
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      buildGallery(btn.dataset.filter);
+    });
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  buildGallery();
+</script>
+</body>
+</html>
